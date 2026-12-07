@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <meta name="theme-color" content="#0f766e" />
+
+  <title>CardioWell AI | Registration, Disease Information, Assessment & Summary</title>
+
+  <style>
+
+    :root {
+
+      --ink: #172b3a; --muted: #627484; --teal: #0f766e; --teal-dark: #115e59;
+
+      --mint: #dff7ef; --bg: #f3f8fa; --card: #ffffff; --line: #dce7eb;
+
+      --blue: #e8f1ff; --amber: #fff3d6; --rose: #ffe8e8; --shadow: 0 12px 34px rgba(25, 59, 76, .08);
+
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+
+    header { background: linear-gradient(120deg, #0f766e, #155e75); color: white; padding: 18px 5vw; }
+
+    .nav { max-width: 1180px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.3px; font-size: 1.1rem; }
+
+    .logo { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: rgba(255,255,255,.16); font-size: 1.35rem; }
+
+    .tag { font-size: .78rem; padding: 6px 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 99px; white-space: nowrap; }
+
+    main { max-width: 1180px; margin: 30px auto; padding: 0 20px 44px; }
+
+    .hero { display: grid; grid-template-columns: 1.4fr .8fr; gap: 24px; align-items: stretch; margin-bottom: 24px; }
+
+    .hero-copy { padding: 20px 4px; }
+
+    .eyebrow { color: var(--teal); font-size: .78rem; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
+
+    h1 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -1.7px; line-height: 1.08; margin: 10px 0 14px; }
+
+    .hero p { color: var(--muted); max-width: 660px; margin: 0; }
+
+    .hero-panel { background: #e0f5f1; border: 1px solid #c7e9e2; border-radius: 22px; padding: 23px; display: flex; flex-direction: column; justify-content: center; }
+
+    .hero-panel .big { font-size: 2rem; font-weight: 850; color: var(--teal-dark); letter-spacing: -1px; }
+
+    .hero-panel p { color: #315f61; font-size: .9rem; margin-top: 5px; }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: 24px; align-items: start; }
+
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+
+    .card-head { padding: 22px 24px 16px; border-bottom: 1px solid var(--line); }
+
+    .card-head h2 { font-size: 1.2rem; margin: 0 0 5px; letter-spacing: -.3px; }
+
+    .card-head p { color: var(--muted); font-size: .9rem; margin: 0; }
+
+    form { padding: 22px 24px 24px; }
+
+    fieldset { border: 0; padding: 0; margin: 0 0 24px; }
+
+    legend { font-weight: 800; margin-bottom: 13px; padding: 0; font-size: .98rem; }
+
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+
+    .field { min-width: 0; }
+
+    label { display: block; font-size: .84rem; font-weight: 700; margin-bottom: 7px; }
+
+    input, select { width: 100%; min-height: 44px; border: 1px solid #cbd9df; border-radius: 10px; background: white; padding: 10px 12px; color: var(--ink); font: inherit; }
+
+    input:focus, select:focus { outline: 3px solid #bde9e1; border-color: var(--teal); }
+
+    .hint { font-size: .76rem; color: var(--muted); margin-top: 5px; }
+
+    .full { grid-column: 1 / -1; }
+
+    .checkline { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; font-size: .85rem; }
+
+    .checkline input { width: 18px; min-height: 18px; margin-top: 2px; flex: 0 0 auto; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    button { border: 0; border-radius: 11px; padding: 12px 17px; min-height: 46px; font: inherit; font-weight: 800; cursor: pointer; }
+
+    .primary { color: white; background: var(--teal); flex: 1; }
+
+    .primary:hover { background: var(--teal-dark); }
+
+    .secondary { color: var(--ink); background: #edf3f5; }
+
+    .results { padding: 22px 24px 24px; }
+
+    .placeholder { border: 1px dashed #c8d9df; background: #f8fbfc; border-radius: 15px; padding: 24px 18px; text-align: center; }
+
+    .placeholder .icon { font-size: 2rem; }
+
+    .placeholder h3 { margin: 8px 0 5px; }
+
+    .placeholder p { margin: 0; font-size: .88rem; color: var(--muted); }
+
+    .result-hidden { display: none; }
+
+    .risk-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+
+    .risk-label { font-size: .8rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: .8px; }
+
+    .risk-pill { padding: 7px 12px; border-radius: 99px; font-weight: 850; font-size: .84rem; }
+
+    .risk-low { background: var(--mint); color: #12684e; }
+
+    .risk-moderate { background: var(--amber); color: #805500; }
+
+    .risk-elevated { background: var(--rose); color: #9f3030; }
+
+    .score { font-size: 2.6rem; font-weight: 900; letter-spacing: -1.5px; margin: 8px 0 0; }
+
+    .score-caption { color: var(--muted); font-size: .82rem; }
+
+    .bar { height: 9px; background: #e8eff2; border-radius: 99px; margin: 16px 0 20px; overflow: hidden; }
+
+    .bar-fill { height: 100%; width: 0; border-radius: 99px; background: var(--teal); transition: width .4s ease; }
+
+    .notice { background: #f2f7fa; border-radius: 12px; padding: 12px 13px; font-size: .83rem; color: #405868; margin: 15px 0; }
+
+    .section-title { font-weight: 850; margin: 22px 0 10px; }
+
+    .metric-list, .recommendations { list-style: none; margin: 0; padding: 0; }
+
+    .metric-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #edf2f4; font-size: .88rem; }
+
+    .metric-list li span:last-child { font-weight: 800; text-align: right; }
+
+    .recommendations li { padding: 9px 0 9px 25px; position: relative; font-size: .88rem; }
+
+    .recommendations li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 900; }
+
+    .disclaimer { margin-top: 24px; padding: 17px 19px; border: 1px solid #ead9a6; background: #fff9e8; color: #6f5a20; border-radius: 14px; font-size: .82rem; }
+
+    footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 0 20px 28px; }
+
+    @media (max-width: 850px) { .hero, .layout { grid-template-columns: 1fr; } .hero { gap: 12px; } .hero-copy { padding-bottom: 8px; } }
+
+    @media (max-width: 520px) {
+
+      header { padding: 14px 16px; } .tag { display: none; } main { margin-top: 20px; padding: 0 12px 28px; }
+
+      .hero-panel { padding: 18px; } .card-head, form, .results { padding-left: 17px; padding-right: 17px; }
+
+      .fields { grid-template-columns: 1fr; gap: 12px; } .full { grid-column: auto; }
+
+      h1 { letter-spacing: -1px; } .actions button { width: 100%; }
+
+    }
+
+
+
+    /* Registration screen styles */
+
+    .registration-screen { max-width: 560px; margin: 28px auto 36px; }
+
+    .registration-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 30px; }
+
+    .registration-icon { width: 62px; height: 62px; display: grid; place-items: center; margin: 0 auto 14px; border-radius: 18px; background: var(--mint); font-size: 2rem; }
+
+    .registration-card h1 { text-align: center; font-size: clamp(1.6rem, 4vw, 2rem); letter-spacing: -.7px; margin: 8px 0; }
+
+    .registration-subtitle { color: var(--muted); text-align: center; line-height: 1.65; margin: 0 0 22px; }
+
+    .registration-card label { display: block; font-size: .9rem; font-weight: 750; margin: 16px 0 7px; }
+
+    .registration-card input { width: 100%; min-height: 46px; border: 1px solid #cbd9df; border-radius: 10px; background: white; padding: 11px 12px; color: var(--ink); font: inherit; }
+
+    .registration-card input:focus { outline: 3px solid #bde9e1; border-color: var(--teal); }
+
+    .registration-card button { width: 100%; margin-top: 20px; color: #fff; background: var(--teal); }
+
+    .registration-card button:hover { background: var(--teal-dark); }
+
+    .registration-note { margin-top: 18px; color: var(--muted); font-size: .78rem; text-align: center; line-height: 1.6; }
+
+    .registration-error { color: #b42318; font-size: .85rem; margin: 10px 0 0; }
+
+    .registration-details { background: #f2f8f8; border-radius: 12px; padding: 12px 15px; margin-top: 12px; color: var(--muted); font-size: .85rem; }
+
+    .hidden-screen { display: none !important; }
+
+    .education-page { margin: 0; padding: 0; }
+
+    .education-content { max-width: 1120px; margin: 0 auto; padding: 0 0 22px; }
+
+    .education-page .hero { display:block; }
+
+    .education-page .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+
+    .education-page .risk-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+
+    .education-page .card { padding:22px; }
+
+    @media (max-width:760px) { .education-page .grid { grid-template-columns:1fr; } .education-page .risk-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+    @media (max-width:520px) { .education-content { padding:0 12px 22px; } .education-page .risk-grid { grid-template-columns:1fr; } }
+
+    .screen-nav { display: flex; justify-content: flex-end; margin: 0 0 14px; }
+
+    .screen-nav button { background: #edf3f5; color: var(--ink); }
+
+    @media (max-width: 520px) { .registration-card { padding: 23px 19px; } .screen-nav button { width: 100%; } }
+
+
+
+
+
+    /* Disease education page styles */
+
+:root {
+
+      --ink: #172b3a;
+
+      --muted: #627484;
+
+      --teal: #0f766e;
+
+      --teal-dark: #115e59;
+
+      --mint: #dff7ef;
+
+      --bg: #f3f8fa;
+
+      --line: #dce7eb;
+
+      --card: #ffffff;
+
+      --shadow: 0 12px 34px rgba(25, 59, 76, .08);
+
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+
+      margin: 0; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      color: var(--ink); background: var(--bg); line-height: 1.65;
+
+    }
+
+    header { background: linear-gradient(120deg, #0f766e, #155e75); color: white; padding: 20px 5vw; }
+
+    .nav { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+    .brand { font-size: 1.15rem; font-weight: 850; }
+
+    .tag { border: 1px solid rgba(255,255,255,.35); padding: 5px 10px; border-radius: 99px; font-size: .8rem; }
+
+    main { max-width: 1120px; margin: 30px auto; padding: 0 20px 42px; }
+
+    .hero { background: linear-gradient(135deg, #e0f5f1, #edf7fb); border: 1px solid #c7e9e2; border-radius: 24px; padding: clamp(24px, 5vw, 48px); margin-bottom: 24px; }
+
+    .eyebrow { text-transform: uppercase; letter-spacing: 1.2px; font-weight: 800; color: var(--teal); font-size: .78rem; }
+
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.12; letter-spacing: -1.5px; margin: 10px 0 16px; }
+
+    h2 { font-size: 1.45rem; margin: 0 0 12px; letter-spacing: -.4px; }
+
+    h3 { font-size: 1.08rem; margin: 0 0 8px; }
+
+    p { margin: 0 0 12px; }
+
+    .muted { color: var(--muted); }
+
+    .section { margin-top: 28px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .pill { display: inline-block; background: var(--mint); color: #12684e; font-size: .75rem; font-weight: 800; border-radius: 99px; padding: 4px 9px; margin-bottom: 10px; }
+
+    ul { padding-left: 21px; margin: 8px 0 0; }
+
+    li { margin: 5px 0; }
+
+    .risk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    .risk-item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 17px; }
+
+    .risk-item strong { display: block; margin-bottom: 5px; }
+
+    .callout { margin-top: 22px; padding: 18px 20px; border-radius: 15px; background: #fff8e7; border: 1px solid #ead9a6; color: #6f5a20; }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    .nav-links a, .button { display: inline-block; text-decoration: none; border-radius: 10px; padding: 11px 15px; font-weight: 800; }
+
+    .nav-links a { background: var(--teal); color: white; }
+
+    .nav-links a:hover { background: var(--teal-dark); }
+
+    .button { border: 0; cursor: pointer; background: #edf3f5; color: var(--ink); font: inherit; font-weight: 800; }
+
+    footer { text-align: center; color: var(--muted); padding: 0 20px 28px; font-size: .82rem; }
+
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .risk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    @media (max-width: 480px) { main { padding: 0 12px 30px; margin-top: 18px; } .risk-grid { grid-template-columns: 1fr; } .card { padding: 18px; } .tag { display: none; } }
+
+    @media print { header { background: white; color: black; border-bottom: 2px solid #0f766e; } .nav-links, .button { display: none; } body { background: white; } .card, .hero, .risk-item { box-shadow: none; break-inside: avoid; } }
+
+
+
+    /* Android + iOS mobile compatibility improvements */
+
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    body { min-width: 0; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent; }
+
+    button, input, select { touch-action: manipulation; }
+
+    button { -webkit-appearance: none; appearance: none; }
+
+    input, select, textarea { font-size: 16px; max-width: 100%; }
+
+    img, svg, video, canvas { max-width: 100%; height: auto; }
+
+    .registration-screen, .education-content, #assessmentApp { min-width: 0; }
+
+    .fields, .layout, .hero, .education-page .grid, .education-page .risk-grid { min-width: 0; }
+
+    .metric-list li { overflow-wrap: anywhere; }
+
+    :focus-visible { outline: 3px solid #0f766e; outline-offset: 2px; }
+
+    @supports (padding: max(0px)) {
+
+      header { padding-top: max(14px, env(safe-area-inset-top)); }
+
+      footer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+
+      main { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+
+    }
+
+    @media (max-width: 520px) {
+
+      header { padding-left: 14px; padding-right: 14px; }
+
+      .nav { align-items: center; gap: 8px; }
+
+      .brand { font-size: 1rem; gap: 8px; }
+
+      .logo { width: 36px; height: 36px; border-radius: 11px; }
+
+      main { width: 100%; }
+
+      .registration-screen { margin-top: 16px; }
+
+      .registration-card { border-radius: 16px; }
+
+      .education-page .card { padding: 17px; }
+
+      .screen-nav { display: block; }
+
+      .screen-nav button, .actions button, .nav-links a { width: 100%; text-align: center; }
+
+      .risk-top { align-items: flex-start; flex-wrap: wrap; }
+
+      .score { font-size: 2.25rem; }
+
+      .metric-list li { align-items: flex-start; }
+
+      .metric-list li span:last-child { max-width: 58%; }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html { scroll-behavior: auto; }
+
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+
+    }
+
+  </style>
+
+</head>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+
+
+<script>
+
+(function () {
+
+    emailjs.init({
+
+        publicKey: "1JVKqF4BZRr3IP8Lx"
+
+    });
+
+})();
+
+</script>
+
+<body>
+
+  <header>
+
+    <div class="nav">
+
+      <div class="brand"><div class="logo" aria-hidden="true">♡</div><span>CardioWell <span style="font-weight:500">AI</span></span></div>
+
+      <div class="tag">Research prototype · v0.1</div>
+
+    </div>
+
+  </header>
+
+
+
+  <main>
+
+
+
+    <section class="registration-screen" id="registrationScreen">
+
+      <div class="registration-card">
+
+        <div class="registration-icon" aria-hidden="true">👋</div>
+
+        <h1>Welcome to CardioWell AI</h1>
+
+        <p class="registration-subtitle">Please enter your details to get started with the cardiometabolic health assessment.</p>
+
+        <form id="registrationForm">
+
+          <label for="username">Username</label>
+
+          <input type="text" id="username" name="username" placeholder="Enter your name" minlength="2" maxlength="60" autocomplete="name" required>
+
+          <label for="college">College Name</label>
+
+          <input type="text" id="college" name="college" placeholder="Enter your college name" minlength="2" maxlength="120" required>
+
+         
+
+          <button type="button" id="registerContinueButton" onclick="proceedFromRegistration(event)">Register &amp; Continue</button>
+
+          
+
+          <p id="registrationError" class="registration-error" role="alert"></p>
+
+        </form>
+
+        <p class="registration-note">Your details personalize this session only. This standalone demo does not upload your information to a server or create a permanent account.</p>
+
+      </div>
+
+    </section>
+
+
+
+    <section id="educationScreen" class="hidden-screen education-page" aria-labelledby="diseaseTitle">
+
+      <div class="education-content">
+
+<section class="hero">
+
+      <div class="eyebrow">Learn · Recognize · Prevent</div>
+
+      <h1 id="diseaseTitle">Understanding cardiometabolic diseases</h1>
+
+      <p>Cardiometabolic diseases are a group of conditions involving the heart and blood vessels, blood sugar regulation, and the body's use of fats and energy. They often share risk factors and can occur together.</p>
+
+      <p class="muted">This page provides general health education. It does not diagnose disease or replace advice from a qualified healthcare professional.</p>
+
+      <div class="nav-links">
+
+        <a href="#types">Explore disease types</a>
+
+        <a href="#risk-factors">View risk factors</a>
+
+        <a href="#prevention">Prevention basics</a>
+
+      </div>
+
+    </section>
+
+
+
+    <section class="section" id="types">
+
+      <h2>Types of cardiometabolic diseases</h2>
+
+      <p class="muted">These conditions are related, but they are not identical. A person may have one or several at the same time.</p>
+
+      <div class="grid">
+
+        <article class="card">
+
+          <span class="pill">Blood sugar</span>
+
+          <h3>1. Type 2 diabetes</h3>
+
+          <p>A long-term condition in which the body does not use insulin effectively and blood glucose becomes too high.</p>
+
+          <p><strong>Why it matters:</strong> Over time, it can damage blood vessels, nerves, kidneys, eyes, and the heart.</p>
+
+        </article>
+
+        <article class="card">
+
+          <span class="pill">Blood pressure</span>
+
+          <h3>2. Hypertension (high blood pressure)</h3>
+
+          <p>Blood pressure that remains higher than recommended. It often has no noticeable symptoms, so measurement is important.</p>
+
+          <p><strong>Why it matters:</strong> It increases the risk of heart disease, stroke, kidney disease, and other complications.</p>
+
+        </article>
+
+        <article class="card">
+
+          <span class="pill">Blood fats</span>
+
+          <h3>3. Dyslipidaemia</h3>
+
+          <p>Unhealthy levels of blood lipids, such as high LDL cholesterol or triglycerides, or low HDL cholesterol.</p>
+
+          <p><strong>Why it matters:</strong> Some lipid patterns can contribute to plaque buildup in arteries.</p>
+
+        </article>
+
+        <article class="card">
+
+          <span class="pill">Heart and blood vessels</span>
+
+          <h3>4. Atherosclerotic cardiovascular disease</h3>
+
+          <p>Conditions caused by plaque buildup in arteries, including coronary artery disease and some types of stroke and peripheral artery disease.</p>
+
+          <p><strong>Why it matters:</strong> Reduced blood flow can lead to serious events such as a heart attack or stroke.</p>
+
+        </article>
+
+        <article class="card">
+
+          <span class="pill">Metabolic pattern</span>
+
+          <h3>5. Metabolic syndrome</h3>
+
+          <p>A cluster of risk factors that may include increased waist circumference, elevated blood pressure, high blood glucose, high triglycerides, and low HDL cholesterol.</p>
+
+          <p><strong>Why it matters:</strong> Having several of these factors together raises the likelihood of type 2 diabetes and cardiovascular disease.</p>
+
+        </article>
+
+        <article class="card">
+
+          <span class="pill">Liver health</span>
+
+          <h3>6. Metabolic dysfunction-associated steatotic liver disease (MASLD)</h3>
+
+          <p>A condition involving excess fat in the liver associated with metabolic risk factors. It was previously commonly called non-alcoholic fatty liver disease (NAFLD).</p>
+
+          <p><strong>Why it matters:</strong> In some people it can progress to liver inflammation, scarring, or more advanced liver disease.</p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+
+    <section class="section" id="risk-factors">
+
+      <h2>Common risk factors</h2>
+
+      <p class="muted">Risk factors increase the chance of developing a condition; they do not guarantee that someone will develop it. Some can be changed, while others cannot.</p>
+
+      <div class="risk-grid">
+
+        <div class="risk-item"><strong>Low physical activity</strong>Limited movement can affect blood pressure, insulin sensitivity, weight, and cholesterol.</div>
+
+        <div class="risk-item"><strong>Unbalanced eating pattern</strong>Frequent intake of highly processed foods, excess salt, added sugars, and unhealthy fats can increase risk.</div>
+
+        <div class="risk-item"><strong>Tobacco use</strong>Smoking and other tobacco exposure damage blood vessels and increase cardiovascular risk.</div>
+
+        <div class="risk-item"><strong>Excess body fat, especially abdominal fat</strong>Can be associated with insulin resistance, high blood pressure, and abnormal blood lipids.</div>
+
+        <div class="risk-item"><strong>Insufficient or irregular sleep</strong>Can be associated with changes in appetite, glucose regulation, and blood pressure.</div>
+
+        <div class="risk-item"><strong>High blood pressure</strong>Often has no symptoms but places extra strain on blood vessels and the heart.</div>
+
+        <div class="risk-item"><strong>Abnormal blood glucose</strong>Prediabetes and diabetes are important indicators of metabolic risk.</div>
+
+        <div class="risk-item"><strong>Unhealthy blood lipid levels</strong>High LDL cholesterol or triglycerides, and low HDL cholesterol, can contribute to risk.</div>
+
+        <div class="risk-item"><strong>Family history and genetics</strong>A close relative with diabetes or early cardiovascular disease can increase risk.</div>
+
+        <div class="risk-item"><strong>Age and life stage</strong>Risk generally increases with age, although these conditions can also affect younger adults.</div>
+
+        <div class="risk-item"><strong>Chronic stress and social conditions</strong>Long-term stress, limited access to healthy food, safe activity spaces, or healthcare can affect risk.</div>
+
+        <div class="risk-item"><strong>Other medical conditions and medicines</strong>Some illnesses and medicines can influence blood pressure, glucose, lipids, or weight; discuss personal concerns with a clinician.</div>
+
+      </div>
+
+    </section>
+
+
+
+    <section class="section" id="prevention">
+
+      <h2>Ways to support cardiometabolic health</h2>
+
+      <div class="grid">
+
+        <article class="card">
+
+          <h3>Everyday habits</h3>
+
+          <ul>
+
+            <li>Build toward regular physical activity, adjusted to your ability and health status.</li>
+
+            <li>Eat a varied pattern with vegetables, fruit, pulses, whole grains, nuts, and other minimally processed foods.</li>
+
+            <li>Limit excess salt, sugary drinks, and foods high in trans fats or saturated fats.</li>
+
+            <li>Aim for consistent, adequate sleep and avoid tobacco.</li>
+
+            <li>Choose realistic changes you can maintain over time.</li>
+
+          </ul>
+
+        </article>
+
+        <article class="card">
+
+          <h3>Screening and follow-up</h3>
+
+          <ul>
+
+            <li>Have blood pressure checked at appropriate intervals.</li>
+
+            <li>Ask a healthcare professional whether glucose and cholesterol testing is appropriate for you.</li>
+
+            <li>Discuss family history and any previously abnormal measurements.</li>
+
+            <li>Follow professional advice for existing conditions and prescribed medicines.</li>
+
+            <li>Do not use an online score alone to make treatment decisions.</li>
+
+          </ul>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+
+    <aside class="callout">
+
+      <strong>When to seek urgent help:</strong> Chest pressure or pain, severe shortness of breath, sudden weakness or numbness (especially on one side), sudden trouble speaking, or sudden vision loss can be signs of a medical emergency. Contact your local emergency service immediately.
+
+    </aside>
+
+
+
+    <section class="section">
+
+      <h2>Continue with CardioWell AI</h2>
+
+      <p class="muted">When you are ready, use the “Continue to health assessment” button below to open the assessment in this same file.</p>
+
+      <div class="nav-links">
+
+        <button class="button" type="button" onclick="window.print()">Print / save this page as PDF</button>
+
+      </div>
+
+    </section>
+
+      </div>
+
+      <div class="screen-nav" style="justify-content:space-between; gap:12px; flex-wrap:wrap;">
+
+        <button type="button" id="backToRegistrationFromEducation">← Back to registration</button>
+
+        <button type="button" id="continueToAssessment" class="primary">Continue to health assessment →</button>
+
+      </div>
+
+    </section>
+
+
+
+    <div id="assessmentApp" class="hidden-screen">
+
+      <div class="screen-nav">
+
+        <button type="button" id="backToRegistration">← Back to registration</button>
+
+      </div>
+
+      <p class="registration-details">Step 3 of 5 · Health & lifestyle assessment</p>
+
+      <div class="registration-details" id="registeredUserDetails" aria-live="polite"></div>
+
+    <section class="hero">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">Young adult health screening</div>
+
+        <h1>Understand your cardiometabolic health.</h1>
+
+        <p>Explore how lifestyle and health indicators may relate to cardiometabolic risk. Enter the information you have to generate an educational, preliminary screening summary.</p>
+
+      </div>
+
+      <aside class="hero-panel">
+
+        <div class="big">Prevention starts early.</div>
+
+        <p>Designed for a research workflow focused on early risk awareness—not diagnosis or a validated clinical prediction.</p>
+
+      </aside>
+
+    </section>
+
+
+
+    <div class="layout">
+
+      <section class="card" id="assessmentCard">
+
+        <div class="card-head">
+
+          <h2>Health & lifestyle assessment</h2>
+
+          <p>Fields marked optional can be left blank if you do not know the value.</p>
+
+        </div>
+
+        <form id="riskForm">
+
+          <fieldset>
+
+            <legend>01 · Basic information</legend>
+
+            <div class="fields">
+
+              <div class="field"><label for="age">Age (years) *</label><input id="age" type="number" min="18" max="60" required placeholder="e.g. 24" /><div class="hint">Prototype intended for adults aged 18–60.</div></div>
+
+              <div class="field"><label for="sex">Sex (for research context)</label><select id="sex"><option value="">Prefer not to say / not recorded</option><option value="female">Female</option><option value="male">Male</option><option value="other">Another identity</option></select></div>
+
+              <div class="field"><label for="height">Height (cm) *</label><input id="height" type="number" min="100" max="230" step="0.1" required placeholder="e.g. 170" /></div>
+
+              <div class="field"><label for="weight">Weight (kg) *</label><input id="weight" type="number" min="25" max="300" step="0.1" required placeholder="e.g. 68" /></div>
+
+              <div class="field"><label for="waist">Waist circumference (cm)</label><input id="waist" type="number" min="30" max="220" step="0.1" placeholder="Optional" /></div>
+
+              <div class="field"><label for="family">Family history of diabetes or early heart disease</label><select id="family"><option value="0">No / unknown</option><option value="1">Yes</option></select></div>
+
+            </div>
+
+          </fieldset>
+
+
+
+          <fieldset>
+
+            <legend>02 · Lifestyle indicators</legend>
+
+            <div class="fields">
+
+              <div class="field"><label for="activity">Physical activity</label><select id="activity"><option value="0">150+ min/week moderate activity</option><option value="1">Some, but under 150 min/week</option><option value="2">Mostly inactive</option></select></div>
+
+              <div class="field"><label for="diet">Fruit/vegetable intake</label><select id="diet"><option value="0">Most days, several servings</option><option value="1">About 1 serving/day</option><option value="2">Rarely</option></select></div>
+
+              <div class="field"><label for="sleep">Typical sleep per night</label><select id="sleep"><option value="0">7–9 hours</option><option value="1">Usually under 7 hours</option><option value="2">Usually over 9 hours</option></select></div>
+
+              <div class="field"><label for="tobacco">Tobacco use</label><select id="tobacco"><option value="0">No</option><option value="1">Yes</option></select></div>
+
+              <div class="field"><label for="profession">Profession *</label><select id="profession" required><option value="" selected disabled>Select one option</option><option value="student">Student</option><option value="working">Working</option><option value="unemployed">Unemployed</option><option value="others">Others</option></select></div>
+
+              <div class="field"><label for="screenTime">Daily screen time *</label><select id="screenTime" required><option value="" selected disabled>Select one option</option><option value="under3">Less than 3 hours</option><option value="3to6">3–6 hours</option><option value="over6">More than 6 hours</option></select></div>
+
+              <div class="field"><label for="alcohol">Do you consume alcohol? *</label><select id="alcohol" required><option value="" selected disabled>Select one option</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+
+            </div>
+
+          </fieldset>
+
+
+
+          <fieldset>
+
+            <legend>03 · Measurements (if available)</legend>
+
+            <div class="fields">
+
+              <div class="field"><label for="sbp">Systolic blood pressure (mmHg)</label><input id="sbp" type="number" min="70" max="250" placeholder="e.g. 118" /></div>
+
+              <div class="field"><label for="dbp">Diastolic blood pressure (mmHg)</label><input id="dbp" type="number" min="40" max="150" placeholder="e.g. 76" /></div>
+
+              <div class="field"><label for="glucose">Fasting blood glucose (mg/dL)</label><input id="glucose" type="number" min="30" max="600" placeholder="Optional" /></div>
+
+              <div class="field"><label for="hdl">HDL cholesterol (mg/dL)</label><input id="hdl" type="number" min="5" max="200" placeholder="Optional" /></div>
+
+              <div class="field"><label for="triglycerides">Triglycerides (mg/dL)</label><input id="triglycerides" type="number" min="10" max="2000" placeholder="Optional" /></div>
+
+              <div class="field"><label for="known">Previously diagnosed with diabetes, hypertension, or dyslipidaemia?</label><select id="known"><option value="0">No</option><option value="1">Yes</option><option value="2">Unsure</option></select></div>
+
+            </div>
+
+          </fieldset>
+
+
+
+          <div class="field full" style="margin-bottom:18px">
+
+            <label class="checkline"><input type="checkbox" id="consent" required /><span>I understand this is an educational research prototype, not a diagnosis or substitute for professional medical advice. *</span></label>
+
+          </div>
+
+          <div class="actions">
+
+            <button class="primary" type="submit">Continue to wearable parameters →</button>
+
+            <button class="secondary" type="reset" id="resetBtn">Clear form</button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+
+
+      <section class="card hidden-screen" id="summaryCard" aria-live="polite">
+
+        <div class="card-head">
+
+          <h2>Step 5 · Final screening summary</h2>
+
+          <p>Your result appears here after you submit the form.</p>
+
+        </div>
+
+        <div class="results">
+
+          <div id="emptyState" class="placeholder">
+
+            <div class="icon" aria-hidden="true">📊</div>
+
+            <h3>Your summary will appear here</h3>
+
+            <p>Complete the assessment and select “Generate screening summary”. You can leave laboratory fields blank.</p>
+
+          </div>
+
+          <div id="resultState" class="result-hidden">
+
+            <div class="risk-top"><div><div class="risk-label">Illustrative indicator score</div><div class="score"><span id="score">0</span><span style="font-size:1rem;font-weight:700"> / 100</span></div></div><span id="riskPill" class="risk-pill">Category</span></div>
+
+            <div class="bar" role="progressbar" aria-label="Illustrative indicator score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="bar-fill" id="barFill"></div></div>
+
+            <p id="summaryText" style="font-size:.9rem;margin:0"></p>
+
+            <div class="notice"><strong>Interpretation:</strong> This is a rule-based demonstration score, not an AI-generated probability or validated medical risk estimate. It cannot rule disease in or out.</div>
+
+            <div class="section-title">Your recorded indicators</div>
+
+            <ul class="metric-list" id="metrics"></ul>
+
+            <div class="section-title">General prevention ideas</div>
+
+            <ul class="recommendations" id="recommendations"></ul>
+
+            <div class="notice" id="clinicalNote"></div>
+
+            <div class="actions" style="margin-top:17px"><button class="secondary" type="button" id="printBtn">Print / save as PDF</button></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+
+
+    <div class="disclaimer"><strong>Research and safety note:</strong> This demo uses transparent, illustrative rules and is not a clinically validated algorithm. It does not store or transmit form data. Do not use it to make treatment decisions. Measurements outside expected ranges, symptoms, or concerns should be discussed with a qualified healthcare professional. Blood pressure and glucose interpretation depends on repeat measurements, test conditions, and clinical context.</div>
+
+    </div>
+
+
+
+    <section id="wearableScreen" class="hidden-screen" aria-labelledby="wearableTitle">
+
+      <div class="registration-screen">
+
+        <div class="registration-card">
+
+          <div class="registration-icon" aria-hidden="true">⌚</div>
+
+          <div class="eyebrow" style="text-align:center">Step 4 · Wearable-based parameters</div>
+
+          <h1 id="wearableTitle">Daily movement & heart rate</h1>
+
+          <p class="registration-subtitle">Choose the range that best matches your wearable or usual measurements. For heart rate, use your resting heart rate when you are calm and seated.</p>
+
+          <form id="wearableForm">
+
+            <label for="stepCount">Daily step count *</label>
+
+            <select id="stepCount" required>
+
+              <option value="" selected disabled>Select one option</option>
+
+              <option value="under8000">Less than 8,000</option>
+
+              <option value="8000to10000">8,000–10,000</option>
+
+              <option value="over10000">More than 10,000</option>
+
+            </select>
+
+            <label for="heartRate">Resting heart rate (beats per minute) *</label>
+
+            <select id="heartRate" required>
+
+              <option value="" selected disabled>Select one option</option>
+
+              <option value="under60">Less than 60</option>
+
+              <option value="60to100">60–100</option>
+
+              <option value="over100">More than 100</option>
+
+            </select>
+
+            <p class="hint">Heart rate below 60 can be normal in some healthy adults, especially trained athletes. Symptoms and individual context matter.</p>
+
+            <div class="actions" style="margin-top:22px">
+
+              <button class="secondary" type="button" id="backToAssessment">← Back to assessment</button>
+
+              <button class="primary" type="submit">Calculate screening summary →</button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>CardioWell AI · Student research prototype · No patient data is uploaded or saved by this page.</footer>
+
+
+
+  <script>
+
+
+
+    // Registration and screen navigation
+
+    const registrationForm = document.getElementById('registrationForm');
+
+    const registrationScreen = document.getElementById('registrationScreen');
+
+    const assessmentApp = document.getElementById('assessmentApp');
+
+    const wearableScreen = document.getElementById('wearableScreen');
+
+    let wearableStepComplete = false;
+
+
+
+    function proceedFromRegistration(event) {
+
+      if (event) event.preventDefault();
+
+      const usernameInput = document.getElementById('username');
+
+      const collegeInput = document.getElementById('college');
+
+      const username = usernameInput.value.trim();
+
+      const college = collegeInput.value.trim();
+
+      const error = document.getElementById('registrationError');
+
+     
+
+
+
+      // Avoid relying on reportValidity(), which behaves inconsistently in some
+
+      // iOS in-app previews. Show a clear message instead of silently stopping.
+
+      if (username.length < 2 || college.length < 2) {
+
+        error.textContent = 'Please enter a username and college name (at least 2 characters each).';
+
+        if (username.length < 2) usernameInput.focus();
+
+        else collegeInput.focus();
+
+        return false;
+
+      }
+
+
+
+      error.textContent = '';
+
+      document.getElementById('registeredUserDetails').textContent =
+
+        'Registered for this session: ' + username + ' · ' + college;
+
+      registrationScreen.classList.add('hidden-screen');
+
+      assessmentApp.classList.add('hidden-screen');
+
+      document.getElementById('educationScreen').classList.remove('hidden-screen');
+
+      window.scrollTo(0, 0);
+
+      return false;
+
+    }
+
+    // Expose the handler for the direct button action and keep keyboard submit support.
+
+    window.proceedFromRegistration = proceedFromRegistration;
+
+    registrationForm.addEventListener('submit', proceedFromRegistration);
+
+
+
+    document.getElementById('continueToAssessment').addEventListener('click', () => {
+
+      registrationScreen.classList.add('hidden-screen');
+
+      document.getElementById('educationScreen').classList.add('hidden-screen');
+
+      assessmentApp.classList.remove('hidden-screen');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    });
+
+
+
+    document.getElementById('backToRegistrationFromEducation').addEventListener('click', () => {
+
+      document.getElementById('educationScreen').classList.add('hidden-screen');
+
+      registrationScreen.classList.remove('hidden-screen');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    });
+
+
+
+    document.getElementById('backToRegistration').addEventListener('click', () => {
+
+      assessmentApp.classList.add('hidden-screen');
+
+      wearableScreen.classList.add('hidden-screen');
+
+      registrationScreen.classList.remove('hidden-screen');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    });
+
+
+
+    document.getElementById('backToAssessment').addEventListener('click', () => {
+
+      wearableScreen.classList.add('hidden-screen');
+
+      assessmentApp.classList.remove('hidden-screen');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    });
+
+
+
+    document.getElementById('wearableForm').addEventListener('submit', event => {
+
+      event.preventDefault();
+
+      const wearableForm = event.currentTarget;
+
+      if (!wearableForm.reportValidity()) return;
+
+      wearableStepComplete = true;
+
+      wearableScreen.classList.add('hidden-screen');
+
+      assessmentApp.classList.remove('hidden-screen');
+
+      form.requestSubmit();
+
+    });
+
+
+
+    const form = document.getElementById('riskForm');
+
+    const value = id => {
+
+      const el = document.getElementById(id);
+
+      if (!el || el.value.trim() === '') return null;
+
+      const n = Number(el.value);
+
+      return Number.isFinite(n) ? n : null;
+
+    };
+
+    const labelOf = id => {
+
+      const el = document.getElementById(id);
+
+      return el.options ? el.options[el.selectedIndex].text : el.value;
+
+    };
+
+    const fmt = (v, suffix = '') => v === null ? 'Not provided' : `${v}${suffix}`;
+
+
+
+    form.addEventListener('submit', event => {
+
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      if (!wearableStepComplete) {
+
+        assessmentApp.classList.add('hidden-screen');
+
+        wearableScreen.classList.remove('hidden-screen');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        return;
+
+      }
+
+
+
+      const age = value('age'), height = value('height'), weight = value('weight');
+
+      if (age < 18 || age > 60) { alert('This prototype is intended for adults aged 18–60.'); return; }
+
+      const bmi = weight / ((height / 100) ** 2);
+
+      let score = 0;
+
+      const factors = [];
+
+      const add = (points, message) => { score += points; factors.push(message); };
+
+
+
+      // Transparent demonstration rules only. Not derived from clinical training data.
+
+      if (bmi >= 25 && bmi < 30) add(10, 'BMI is in the adult overweight range.');
+
+      else if (bmi >= 30) add(18, 'BMI is in the adult obesity range.');
+
+      if (value('waist') !== null) {
+
+        const waist = value('waist');
+
+        if (waist >= 90) add(8, 'Waist circumference is elevated using a simple demonstration threshold.');
+
+      }
+
+      if (value('sbp') !== null && value('sbp') >= 130) add(12, 'Systolic blood pressure is elevated and should be rechecked.');
+
+      if (value('dbp') !== null && value('dbp') >= 80) add(10, 'Diastolic blood pressure is elevated and should be rechecked.');
+
+      if (value('glucose') !== null && value('glucose') >= 100) add(14, 'Fasting glucose is above the usual normal fasting range; confirm with a clinician.');
+
+      if (value('triglycerides') !== null && value('triglycerides') >= 150) add(8, 'Triglycerides are elevated relative to a common adult reference threshold.');
+
+      if (value('hdl') !== null && value('hdl') < 40) add(6, 'HDL cholesterol is low by a common adult reference threshold.');
+
+      if (value('family') === 1) add(8, 'Positive family history was reported.');
+
+      if (value('activity') === 1) add(5, 'Physical activity is below the common weekly target.');
+
+      if (value('activity') === 2) add(10, 'Mostly inactive lifestyle was reported.');
+
+      if (value('diet') === 1) add(3, 'Fruit and vegetable intake may be improved.');
+
+      if (value('diet') === 2) add(6, 'Low fruit and vegetable intake was reported.');
+
+      if (value('sleep') === 1 || value('sleep') === 2) add(3, 'Sleep duration may be outside the usual adult recommendation.');
+
+      if (value('tobacco') === 1) add(8, 'Tobacco use was reported.');
+
+      const screenTimeValue = document.getElementById('screenTime').value;
+
+      if (screenTimeValue === '3to6') add(2, 'Daily screen time is 3–6 hours in this demonstration model; consider movement breaks.');
+
+      if (screenTimeValue === 'over6') add(5, 'Daily screen time is over 6 hours in this demonstration model; consider movement breaks.');
+
+      if (value('known') === 1) add(15, 'A prior diagnosis was reported; follow-up with a healthcare professional is important.');
+
+      const stepCount = document.getElementById('stepCount').value;
+
+      const heartRate = document.getElementById('heartRate').value;
+
+      if (stepCount === 'under8000') add(5, 'Daily step count is below 8,000 in this demonstration model.');
+
+      if (heartRate === 'over100') add(10, 'Resting heart rate above 100 bpm was reported; repeat at rest and seek advice if persistent.');
+
+      // A heart rate below 60 is not automatically scored as a risk because it can be normal for some people.
+
+      score = Math.min(100, score);
+
+
+
+      let category, cls, summary;
+
+      if (score < 20) {
+
+        category = 'Lower indicator'; cls = 'risk-low';
+
+        summary = 'Few of the factors included in this demonstration score were flagged. This does not guarantee low risk or exclude a health condition.';
+
+      } else if (score < 40) {
+
+        category = 'Some indicators'; cls = 'risk-moderate';
+
+        summary = 'Some factors were flagged. Consider reviewing your lifestyle and discussing measurements with a healthcare professional when appropriate.';
+
+      } else {
+
+        category = 'More indicators'; cls = 'risk-elevated';
+
+        summary = 'Several factors were flagged by this demonstration score. This is not a diagnosis; consider a clinical review to interpret your measurements and personal history.';
+
+      }
+
+
+
+      document.getElementById('emptyState').classList.add('result-hidden');
+
+      document.getElementById('resultState').classList.remove('result-hidden');
+
+      document.getElementById('score').textContent = score;
+
+      const pill = document.getElementById('riskPill');
+
+      pill.textContent = category; pill.className = `risk-pill ${cls}`;
+
+      document.getElementById('summaryText').textContent = summary;
+
+      document.getElementById('barFill').style.width = `${score}%`;
+
+      document.getElementById('progress').setAttribute('aria-valuenow', score);
+
+
+
+      const metrics = [
+
+        ['BMI (calculated)', `${bmi.toFixed(1)} kg/m²`],
+
+        ['Age', `${age} years`],
+
+        ['Waist circumference', fmt(value('waist'), ' cm')],
+
+        ['Blood pressure', value('sbp') === null && value('dbp') === null ? 'Not provided' : `${fmt(value('sbp'))} / ${fmt(value('dbp'))} mmHg`],
+
+        ['Fasting glucose', fmt(value('glucose'), ' mg/dL')],
+
+        ['HDL cholesterol', fmt(value('hdl'), ' mg/dL')],
+
+        ['Triglycerides', fmt(value('triglycerides'), ' mg/dL')],
+
+        ['Lifestyle activity', labelOf('activity')],
+
+        ['Profession', labelOf('profession')],
+
+        ['Daily screen time', labelOf('screenTime')],
+
+        ['Alcohol consumption', labelOf('alcohol')],
+
+        ['Daily step count', labelOf('stepCount')],
+
+        ['Resting heart rate', labelOf('heartRate') + ' bpm'],
+
+        ['Family history', value('family') === 1 ? 'Yes' : 'No / unknown']
+
+      ];
+
+      const metricsEl = document.getElementById('metrics');
+
+      metricsEl.replaceChildren();
+
+      metrics.forEach(([name, val]) => {
+
+        const li = document.createElement('li');
+
+        const left = document.createElement('span'); left.textContent = name;
+
+        const right = document.createElement('span'); right.textContent = val;
+
+        li.append(left, right); metricsEl.appendChild(li);
+
+      });
+
+
+
+      const tips = [
+
+        'Aim for regular physical activity suited to your abilities; build up gradually.',
+
+        'Choose a varied diet with vegetables, fruit, whole grains, pulses and minimally processed foods.',
+
+        'Keep a consistent sleep schedule and aim for adequate sleep.',
+
+        'Avoid tobacco and seek support if you want help stopping.',
+
+        'If available, discuss blood pressure, glucose and lipid results with a qualified clinician.'
+
+      ];
+
+      if (stepCount === 'under8000') tips.push('If safe for you, increase daily movement gradually; short walks and movement breaks can help build toward your activity goals.');
+
+      if (stepCount === '8000to10000' || stepCount === 'over10000') tips.push('Your selected step range reflects regular movement; continue a sustainable routine and include strength and moderate-intensity activity as appropriate.');
+
+      if (heartRate === 'over100') tips.push('Measure your pulse again after sitting quietly for 5–10 minutes. If resting heart rate remains above 100 bpm, or you feel unwell, contact a healthcare professional.');
+
+      if (heartRate === 'under60') tips.push('A resting pulse below 60 bpm may be normal in trained people, but seek medical advice if it is unusual for you or comes with dizziness, fainting, chest pain, or shortness of breath.');
+
+      if (document.getElementById('screenTime').value === 'over6') tips.push('Consider regular screen breaks and replacing some sitting time with brief movement.');
+
+      if (document.getElementById('alcohol').value === 'yes') tips.push('Alcohol can affect health; consider reducing or avoiding it, and ask a healthcare professional for support if needed.');
+
+      const recEl = document.getElementById('recommendations');
+
+      recEl.replaceChildren();
+
+      tips.forEach(t => { const li = document.createElement('li'); li.textContent = t; recEl.appendChild(li); });
+
+
+
+      let clinical = 'This summary is for awareness only. A healthcare professional can interpret results in context.';
+
+      if ((value('sbp') !== null && value('sbp') >= 180) || (value('dbp') !== null && value('dbp') >= 120)) {
+
+        clinical = 'Your entered blood pressure is very high. Repeat it after resting and seek urgent medical advice; if you have chest pain, shortness of breath, severe headache, weakness, or confusion, seek emergency care.';
+
+      } else if (value('glucose') !== null && value('glucose') >= 126) {
+
+        clinical = 'The entered fasting glucose is in a range that can be associated with diabetes, but one result alone does not establish a diagnosis. Arrange medical evaluation and confirmatory testing.';
+
+      } else if (value('glucose') !== null && value('glucose') >= 100) {
+
+        clinical = 'The entered fasting glucose is above the usual normal fasting range. Discuss it with a healthcare professional; repeat or confirmatory testing may be appropriate.';
+
+      }
+
+      document.getElementById('clinicalNote').textContent = clinical;
+
+      
+
+const emailData = {
+
+    username: document.getElementById('username').value,
+
+    college: document.getElementById('college').value,
+
+    
+
+    age: age,
+
+    sex: labelOf('sex'),
+
+    height: height,
+
+    weight: weight,
+
+    bmi: bmi.toFixed(1),
+
+
+
+    waist: value('waist'),
+
+    familyHistory: labelOf('family'),
+
+
+
+    activity: labelOf('activity'),
+
+    diet: labelOf('diet'),
+
+    sleep: labelOf('sleep'),
+
+    tobacco: labelOf('tobacco'),
+
+
+
+    profession: labelOf('profession'),
+
+    screenTime: labelOf('screenTime'),
+
+    alcohol: labelOf('alcohol'),
+
+
+
+    sbp: value('sbp'),
+
+    dbp: value('dbp'),
+
+    glucose: value('glucose'),
+
+    hdl: value('hdl'),
+
+    triglycerides: value('triglycerides'),
+
+
+
+    stepCount: labelOf('stepCount'),
+
+    heartRate: labelOf('heartRate'),
+
+
+
+    score: score,
+
+    category: category,
+
+    summary: summary,
+
+    clinicalNote: clinical,
+
+
+
+    recommendations: tips.join('\n')
+
+};
+
+    emailData.userEmail = "chitteshrameshm@gmail.com";
+
+
+
+     sendAssessmentEmail(emailData);
+
+
+
+      document.getElementById('assessmentCard').classList.add('hidden-screen');
+
+      document.getElementById('summaryCard').classList.remove('hidden-screen');
+
+      document.querySelector('#summaryCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    });
+
+
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+
+      wearableStepComplete = false;
+
+      document.getElementById('assessmentCard').classList.remove('hidden-screen');
+
+      document.getElementById('summaryCard').classList.add('hidden-screen');
+
+      document.getElementById('emptyState').classList.remove('result-hidden');
+
+      document.getElementById('resultState').classList.add('result-hidden');
+
+      document.getElementById('barFill').style.width = '0%';
+
+      document.getElementById('progress').setAttribute('aria-valuenow', 0);
+
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+   
+
+function sendAssessmentEmail(data) {
+
+
+
+    emailjs.send(
+
+        "service_10dv3sq",
+
+        "template_d7mmcce",
+
+        data
+
+    )
+
+    .then(function(response) {
+
+        console.log("Email sent", response);
+
+    })
+
+    .catch(function(error) {
+
+        console.error("Email failed", error);
+
+    });
+
+}
+
+  </script>
+
+</body>
+
+</html>
+
+
+
